@@ -1,242 +1,341 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Portal Profesional de Noticias</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova | Noticias de Vanguardia</title>
+    <!-- Bootstrap para la estructura -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1d23;
+            --card-bg: #24292f;
+            --accent: #fdbb2d;
+            --text-muted: #9ca3af;
+        }
 
-<style>
-body{
-  background:#0f172a;
-  color:white;
-  font-family: Arial, sans-serif;
-}
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
 
-/* 🔥 FIX PRINCIPAL */
-.col-md-4{
-  display:flex;
-}
+        /* --- HEADER / NAVBAR --- */
+        .navbar {
+            background-color: #000;
+            padding: 15px 50px;
+            border-bottom: 1px solid #333;
+        }
 
-.card{
-  background:#1e293b;
-  border:2px solid yellow;
-  border-radius:12px;
-  transition:.3s;
-  width:100%;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-}
+        .logo {
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-.card:hover{transform:scale(1.03)}
+        .btn-download {
+            background-color: var(--accent);
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 8px 20px;
+            text-decoration: none;
+            font-size: 14px;
+        }
 
-.card img{
-  height:200px;
-  object-fit:cover;
-}
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
 
-.card-body{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  flex-grow:1;
-}
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
 
-.card-text{
-  min-height:60px;
-  font-size:14px;
-  line-height:1.4;
-  color:#cbd5e1;
-}
+        .hero h1 span {
+            color: var(--accent);
+        }
 
-/* 🔥 CONTROL DE TAMAÑOS (ARREGLA EL PROBLEMA) */
-h1{
-  font-size:24px;
-}
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
 
-h5{
-  font-size:16px;
-  font-weight:600;
-}
+        /* --- FILTROS --- */
+        .filters {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
 
-.btn{
-  font-size:14px;
-}
+        .form-control, .form-select {
+            background-color: white;
+            border: none;
+            padding: 12px;
+        }
 
-input, select{
-  font-size:14px;
-}
+        /* --- CARDS --- */
+        .news-card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
 
-.btn-yellow{
-  background:yellow;
-  color:black;
-  font-weight:bold;
-}
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
 
-.loader{
-  display:flex;
-  justify-content:center;
-  margin-top:40px;
-}
-</style>
+        .news-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .source-tag {
+            background-color: rgba(253, 187, 45, 0.1);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .btn-more {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-more:hover {
+            background-color: var(--accent);
+            color: black;
+        }
+
+        /* --- LOADER --- */
+        #loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #333;
+            border-top: 5px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
 </head>
-
 <body>
 
-<div class="container py-4">
-
-<h1 class="text-center mb-4">📰 Portal Profesional de Noticias</h1>
-
-<div class="row mb-3">
-  <div class="col-md-4">
-    <input type="text" id="buscador" class="form-control" placeholder="Buscar noticias...">
-  </div>
-
-  <div class="col-md-4">
-    <select id="categoria" class="form-control">
-      <option value="technology">Tecnología</option>
-      <option value="science">Ciencia</option>
-      <option value="business">Negocios</option>
-    </select>
-  </div>
-
-  <div class="col-md-4 text-end">
-    <button class="btn btn-yellow" onclick="descargarTXT()">⬇ Descargar TXT</button>
-  </div>
-</div>
-
-<div id="mensaje" class="text-center"></div>
-<div id="loader" class="loader">⏳ Cargando noticias...</div>
-<div class="row" id="newsContainer"></div>
-
-</div>
-
-<script>
-
-const API_KEY = "pub_0b9ffec13cb04975a3cf6c192aa235af";
-
-function construirURL(){
-  const categoria = document.getElementById("categoria").value;
-  return `https://newsdata.io/api/1/latest?apikey=${API_KEY}&language=es&category=${categoria}`;
-}
-
-function getProxyURL(url){
-  return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
-}
-
-const fallback = [
- {title:"Avance en Inteligencia Artificial",description:"La IA revoluciona industrias globales.",image_url:"https://via.placeholder.com/300x200",link:"#"},
- {title:"Exploración espacial",description:"Nuevas misiones descubren datos clave.",image_url:"https://via.placeholder.com/300x200",link:"#"},
- {title:"Tecnología sostenible",description:"Innovaciones ecológicas en crecimiento.",image_url:"https://via.placeholder.com/300x200",link:"#"}
-];
-
-let noticiasGlobal=[];
-
-async function obtenerNoticias() {
-    const loader = document.getElementById("loader");
-    const mensaje = document.getElementById("mensaje");
-    
-    loader.style.display = "flex"; 
-    mensaje.innerText = "";
-
-    try {
-        const url = construirURL();
-        // Usamos una versión más directa del proxy
-        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
-        const data = await res.json();
-        
-        // El proxy allorigins guarda la respuesta real en data.contents como un STRING
-        const fakeData = JSON.parse(data.contents);
-
-        if (fakeData.status === "success" && fakeData.results) {
-            noticiasGlobal = fakeData.results.slice(0, 10);
-        } else {
-            throw new Error("No se recibieron noticias");
-        }
-    } catch (e) {
-        console.log("Error en API, cargando modo demo...");
-        noticiasGlobal = fallback; // Usa las noticias de prueba que tienes arriba
-        mensaje.innerText = "Mostrando noticias de respaldo (Demo)";
-} finally {
-        loader.style.display = "none";
-        mostrarNoticias(noticiasGlobal);
-    }
-}
-function mostrarNoticias(noticias){
- const container=document.getElementById("newsContainer");
- container.innerHTML="";
-
- noticias.forEach(n=>{
-  const img = n.image_url || "https://via.placeholder.com/300x200";
-
-  container.innerHTML+=`
-  <div class="col-md-4 mb-4">
-    <div class="card">
-      <img src="${img}">
-      <div class="card-body">
-        <div>
-          <h5>${n.title}</h5>
-          <p class="card-text">${n.description || ""}</p>
+    <!-- NAVBAR -->
+    <nav class="navbar d-flex justify-content-between align-items-center">
+        <div class="logo">
+            <i class="fa-solid var(--accent) fa-microchip"></i> TECHNOVA
         </div>
-        <a href="${n.link}" target="_blank" class="btn btn-warning mt-2">Leer más</a>
-      </div>
+        <button onclick="descargarTXT()" class="btn-download">
+            <i class="fa-solid fa-file-arrow-down"></i> Descargar Top 10 (.txt)
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <h1>Últimas Noticias <span>Ciencia y Tech</span></h1>
+        <p>Explora las tendencias globales actualizadas en tiempo real 🚀</p>
+    </header>
+
+    <!-- FILTROS -->
+    <div class="container filters">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" id="buscador" class="form-control" placeholder="Buscar noticias...">
+            </div>
+            <div class="col-md-6">
+                <select id="categoria" class="form-select" onchange="obtenerNoticias()">
+                    <option value="technology">Tecnología</option>
+                    <option value="science">Ciencia</option>
+                    <option value="business">Negocios</option>
+                </select>
+            </div>
+        </div>
     </div>
-  </div>`;
- });
-}
 
-document.getElementById("buscador").addEventListener("input", e=>{
- const texto = e.target.value.toLowerCase();
- const filtradas = noticiasGlobal.filter(n =>
-   n.title.toLowerCase().includes(texto)
- );
- mostrarNoticias(filtradas);
-});
+    <!-- NOTICIAS -->
+    <div class="container pb-5">
+        <div id="mensaje" class="text-center mb-3"></div>
+        
+        <div id="loader">
+            <div class="spinner"></div>
+            <p class="mt-3">Sincronizando con satélites...</p>
+        </div>
 
-document.getElementById("categoria").addEventListener("change", obtenerNoticias);
+        <div class="row g-4" id="newsContainer"></div>
+    </div>
 
-function generarResumen(n){
- return `🔹 ${n.title}
+    <script>
+        const API_KEY = "pub_0b9ffec13cb04975a3cf6c192aa235af"; // Tu llave
+        let noticiasGlobal = [];
 
-Primer párrafo:
-${n.description || "Noticia relevante en tecnología o ciencia."}
+        async function obtenerNoticias() {
+            const container = document.getElementById("newsContainer");
+            const loader = document.getElementById("loader");
+            const mensaje = document.getElementById("mensaje");
 
-Segundo párrafo:
-Destaca el impacto de la innovación en la sociedad moderna.
+            container.innerHTML = "";
+            loader.style.display = "flex";
+            mensaje.innerText = "";
 
-------------------------------------------------------------
+            const cat = document.getElementById("categoria").value;
+            const url = `https://newsdata.io/api/1/news?apikey=${API_KEY}&language=es&category=${cat}`;
 
-`;
-}
+            try {
+                // Intento directo
+                const response = await fetch(url);
+                let data;
 
-function descargarTXT(){
- if(noticiasGlobal.length===0){
-   alert("No hay noticias");
-   return;
- }
+                if (response.ok) {
+                    data = await response.json();
+                } else {
+                    // Si falla, intentamos proxy
+                    const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+                    const proxyData = await proxyRes.json();
+                    data = JSON.parse(proxyData.contents);
+                }
 
- let txt="TOP 10 NOTICIAS PROFESIONALES\n\n";
+                if (data.results && data.results.length > 0) {
+                    noticiasGlobal = data.results.slice(0, 12);
+                } else {
+                    throw new Error("No hay datos");
+                }
+            } catch (error) {
+                console.error("Error cargando API:", error);
+                mensaje.innerHTML = "<span class='badge bg-danger'>Error de conexión. Mostrando datos locales.</span>";
+                noticiasGlobal = [
+                    { title: "El robot rompe el récord humano", source_id: "El Comercio", description: "Robots humanoides lograron tiempos increíbles...", image_url: "https://via.placeholder.com/400x250", link: "#", pubDate: "2024-04-21" },
+                    { title: "El antivirus no basta hoy día", source_id: "Heraldo", description: "Los tres pilares para mantener a salvo tu vida digital...", image_url: "https://via.placeholder.com/400x250", link: "#", pubDate: "2024-04-21" }
+                ];
+            } finally {
+                loader.style.display = "none";
+                renderizar(noticiasGlobal);
+            }
+        }
 
- noticiasGlobal.forEach(n=>{
-   txt+=generarResumen(n);
- });
+        function renderizar(lista) {
+            const container = document.getElementById("newsContainer");
+            container.innerHTML = "";
 
- const blob=new Blob([txt],{type:"text/plain"});
- const url=URL.createObjectURL(blob);
+            lista.forEach(n => {
+                const img = n.image_url || "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400";
+                const source = n.source_id || "TechNova";
+                const desc = n.description ? n.description.substring(0, 120) + "..." : "Haz clic en leer más para conocer todos los detalles de esta noticia tecnológica...";
 
- const a=document.createElement("a");
- a.href=url;
- a.download="Noticias_Profesional.txt";
- a.click();
+                container.innerHTML += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="news-card">
+                            <img src="${img}" onerror="this.src='https://via.placeholder.com/400x250?text=TechNews'">
+                            <div class="card-content">
+                                <span class="source-tag"><i class="fa-solid fa-newspaper"></i> ${source}</span>
+                                <div class="card-title">${n.title}</div>
+                                <p class="card-description">${desc}</p>
+                                <div class="card-footer">
+                                    <span class="date"><i class="fa-regular fa-calendar"></i> ${new Date().toLocaleDateString()}</span>
+                                    <a href="${n.link}" target="_blank" class="btn-more">Leer más <i class="fa-solid fa-link"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
 
- URL.revokeObjectURL(url);
-}
+        // Buscador en tiempo real
+        document.getElementById("buscador").addEventListener("input", (e) => {
+            const termino = e.target.value.toLowerCase();
+            const filtradas = noticiasGlobal.filter(n => n.title.toLowerCase().includes(termino));
+            renderizar(filtradas);
+        });
 
-obtenerNoticias();
+        function descargarTXT() {
+            let texto = "TECHNOVA - TOP 10 NOTICIAS\n\n";
+            noticiasGlobal.forEach((n, i) => {
+                texto += `${i+1}. ${n.title}\nFuente: ${n.source_id}\nLink: ${n.link}\n\n`;
+            });
+            const blob = new Blob([texto], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = "Noticias_TechNova.txt"; a.click();
+        }
 
-</script>
+        // Carga inicial
+        obtenerNoticias();
+    </script>
+</body>
+</html>
 
 </body>
 </html>
