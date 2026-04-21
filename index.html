@@ -134,29 +134,36 @@ const fallback = [
 
 let noticiasGlobal=[];
 
-async function obtenerNoticias(){
- document.getElementById("loader").style.display="flex";
- document.getElementById("mensaje").innerText="";
+async function obtenerNoticias() {
+    const loader = document.getElementById("loader");
+    const mensaje = document.getElementById("mensaje");
+    
+    loader.style.display = "flex"; 
+    mensaje.innerText = "";
 
- try{
-   const res = await fetch(getProxyURL(construirURL()));
-   const data = await res.json();
+    try {
+        const url = construirURL();
+        // Usamos una versión más directa del proxy
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        
+        // El proxy allorigins guarda la respuesta real en data.contents como un STRING
+        const fakeData = JSON.parse(data.contents);
 
-   if(data.status==="success" && data.results){
-     noticiasGlobal = data.results.slice(0,10);
-   }else{
-     throw "API vacía";
-   }
-
- }catch(e){
-   noticiasGlobal = fallback;
-   document.getElementById("mensaje").innerText="Modo demo activado";
- }
-
- mostrarNoticias(noticiasGlobal);
- document.getElementById("loader").style.display="none";
+        if (fakeData.status === "success" && fakeData.results) {
+            noticiasGlobal = fakeData.results.slice(0, 10);
+        } else {
+            throw new Error("No se recibieron noticias");
+        }
+    } catch (e) {
+        console.log("Error en API, cargando modo demo...");
+        noticiasGlobal = fallback; // Usa las noticias de prueba que tienes arriba
+        mensaje.innerText = "Mostrando noticias de respaldo (Demo)";
+} finally {
+        loader.style.display = "none";
+        mostrarNoticias(noticiasGlobal);
+    }
 }
-
 function mostrarNoticias(noticias){
  const container=document.getElementById("newsContainer");
  container.innerHTML="";
